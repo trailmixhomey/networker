@@ -1,159 +1,114 @@
-# Alumni Finder - Career Guide App
+# Alumni Finder Chatbot
 
-An intelligent chatbot that helps you find alumni from your school working at specific companies or in specific roles. Uses natural language processing to search LinkedIn profiles via the CoreSignal API.
+An intelligent alumni search chatbot that helps you find alumni from specific schools, with specific job titles, or at specific companies using natural language queries. Built with React, OpenAI, and CoreSignal APIs.
 
 ## Features
 
-- 🎓 Natural language alumni search
-- 💼 Filter by job title and/or company
-- 🔗 Direct LinkedIn profile links
-- 🤖 AI-powered query understanding
-- 📱 Beautiful gradient UI (works on web, iOS, and Android)
+- 🔍 Natural language search queries (e.g., "Find Stanford alumni working as software engineers at Google")
+- 🎓 Filter by school, company, job title, and graduation year
+- 💬 Ask questions about found profiles (e.g., "Who played a sport?", "Who works in AI?")
+- 🔗 Get LinkedIn profile links for networking
+- 📊 View comprehensive profile information including education, experience, and activities
 
 ## Prerequisites
 
-- Node.js (v14 or higher)
-- npm or yarn
-- **OpenAI API key** ([Get one here](https://platform.openai.com/api-keys))
-- **CoreSignal API key** ([Sign up here](https://coresignal.com))
+- Node.js (v16 or higher)
+- npm
+- OpenAI API key
+- CoreSignal API key
 
-## Setup Instructions
+## Setup
 
-### 1. Install dependencies
+1. **Clone the repository:**
+   ```bash
+   git clone git@github.com:trailmixhomey/networker.git
+   cd networker
+   ```
 
-```bash
-npm install
-```
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-### 2. Configure API Keys
+3. **Configure environment variables:**
+   
+   Copy the example environment file:
+   ```bash
+   cp .env.example .env
+   ```
+   
+   Edit `.env` and add your API keys:
+   ```
+   VITE_OPENAI_API_KEY=your_openai_api_key_here
+   VITE_CORESIGNAL_API_KEY=your_coresignal_api_key_here
+   ```
 
-#### OpenAI API Key (for query parsing)
-Open `services/openai.js` and replace:
-```javascript
-const OPENAI_API_KEY = 'YOUR_OPENAI_API_KEY_HERE';
-```
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+   
+   The app will be available at `http://localhost:5173`
 
-#### CoreSignal API Key (for alumni data)
-Open `services/coresignal.js` and replace:
-```javascript
-const CORESIGNAL_API_KEY = 'YOUR_CORESIGNAL_API_KEY_HERE';
-```
+## Usage
 
-### 3. Start the app
-
-For web:
-```bash
-npm run web
-```
-
-For iOS simulator:
-```bash
-npm run ios
-```
-
-For Android emulator:
-```bash
-npm run android
-```
-
-The web version will open at `http://localhost:19006`
-
-## Usage Examples
-
-Once the app is running, try queries like:
+### Search Examples
 
 - "Find Stanford alumni working as software engineers"
-- "Who from MIT works at Google?"
-- "Harvard graduates who are product managers at Meta"
-- "Yale alumni in data science roles"
-- "Berkeley grads working at startups in San Francisco"
+- "Who from Harvard works at Google?"
+- "MIT grads who are product managers at Amazon"
+- "Stanford alumni who graduated in the last 3 years"
+- "Berkeley grads working at startups"
 
-## How It Works
+### Question Examples (after searching)
 
-1. **Natural Language Processing**: Your query is sent to OpenAI GPT-3.5 which extracts:
-   - School name
-   - Job title (optional)
-   - Company name (optional)
+Once you've performed a search, you can ask follow-up questions about the results:
 
-2. **Alumni Search**: The structured query is sent to CoreSignal's Employee API using Elasticsearch DSL
+- "Who played a sport at Stanford?"
+- "Who has experience in AI or machine learning?"
+- "Who is located in San Francisco?"
+- "Summarize their backgrounds"
 
-3. **Results Display**: Matching LinkedIn profiles are displayed with:
-   - Full name
-   - Current job title and company
-   - Education background
-   - Clickable LinkedIn profile URL
+## Tech Stack
+
+- **Frontend:** React with Vite
+- **AI:** OpenAI GPT-4 for natural language processing
+- **Data:** CoreSignal API for LinkedIn profile data
+- **Styling:** CSS
 
 ## Project Structure
 
 ```
-.
-├── App.js                    # Main app component with chat UI
-├── services/
-│   ├── openai.js            # OpenAI query parsing service
-│   └── coresignal.js        # CoreSignal API search service
-├── package.json             # Dependencies
-└── README.md                # This file
+/
+├── src/
+│   ├── App.jsx              # Main app component
+│   ├── main.jsx             # React entry point
+│   ├── styles.css           # Styling
+│   └── services/
+│       ├── openai.js        # OpenAI API integration
+│       └── coresignal.js    # CoreSignal API integration
+├── index.html               # HTML entry point
+├── vite.config.js           # Vite configuration
+├── package.json             # Dependencies and scripts
+└── .env                     # Environment variables (not in git)
 ```
 
-## API Information
+## Development
 
-### CoreSignal Employee Search
-- **Endpoint**: `/v2/employee_clean/search/es_dsl`
-- **Rate Limit**: 18 requests/second (search endpoints)
-- **Credits**: 1 credit per successful search request
+### Available Scripts
 
-### OpenAI
-- **Model**: GPT-3.5-turbo
-- **Purpose**: Parse natural language queries into structured search parameters
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
 
-## Customization
+### API Proxy
 
-### Modify Search Results Limit
-In `services/coresignal.js`, change the `size` parameter:
-```javascript
-size: 20, // Number of results to return
-```
-
-### Adjust Query Parsing
-In `services/openai.js`, modify the `systemPrompt` to change how queries are interpreted.
-
-### Change UI Colors
-In `App.js`, update the gradient colors:
-```javascript
-<LinearGradient colors={['#667eea', '#764ba2']} ...>
-```
-
-## Security Notes
-
-⚠️ **Important**: 
-- Never commit API keys to version control
-- For production, use environment variables or a secure configuration service
-- The current implementation stores keys in code files for simplicity
-
-## Troubleshooting
-
-### "No alumni found"
-- Check spelling of school/company names
-- Try broader job titles (e.g., "engineer" instead of "senior software engineer")
-- Verify your CoreSignal API key has access to the employee search endpoint
-
-### "API Error"
-- Verify both API keys are correctly set
-- Check your internet connection
-- Ensure you have sufficient API credits
-
-### Expo Web Issues
-If the web version doesn't load:
-```bash
-npx expo start --web --clear
-```
+The app uses a Vite proxy to handle CORS for the CoreSignal API during development. See `vite.config.js` for configuration.
 
 ## License
 
 MIT
 
-## Support
+## Contributing
 
-For API support:
-- OpenAI: https://platform.openai.com/docs
-- CoreSignal: https://coresignal.com/contact-us
+Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.

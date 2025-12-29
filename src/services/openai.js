@@ -1,4 +1,4 @@
-const OPENAI_API_KEY = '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';
+const OPENAI_API_KEY = import.meta.env.VITE_OPENAI_API_KEY || 'YOUR_OPENAI_API_KEY_HERE';
 const OPENAI_API_URL = 'https://api.openai.com/v1/chat/completions';
 
 const log = (...args) => {

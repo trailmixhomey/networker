@@ -1,4 +1,4 @@
-const CORESIGNAL_API_KEY = 't7SBjJPNTe3ecZxMtB9d8XjAOScKXHeS';
+const CORESIGNAL_API_KEY = import.meta.env.VITE_CORESIGNAL_API_KEY || 'YOUR_CORESIGNAL_API_KEY_HERE';
 const CORESIGNAL_BASE_URL = '/coresignal'; // proxied by Vite dev server -> https://api.coresignal.com/cdapi
 
 const log = (...args) => {
